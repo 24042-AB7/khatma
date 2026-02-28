@@ -15,11 +15,11 @@ export function Header({ username, onLogout }: HeaderProps) {
       <div className="mx-auto flex max-w-4xl items-center justify-between gap-2 px-3 py-2.5 sm:gap-4 sm:px-4 sm:py-3">
         <Link href="/dashboard" className="flex items-center gap-2 text-primary min-w-0">
           <BookOpen className="h-6 w-6 flex-shrink-0" />
-          <h1 className="hidden text-lg font-bold sm:inline truncate">ختمات القرآن</h1>
+          <h1 className="text-base sm:text-lg font-bold truncate">ختمات القرآن</h1>
         </Link>
         <div className="flex items-center gap-2 sm:gap-3">
           {username && (
-            <span className="hidden text-sm font-medium text-muted-foreground sm:inline truncate">
+            <span className="text-sm font-medium text-muted-foreground truncate max-w-[8rem] sm:max-w-[12rem]">
               {username}
             </span>
           )}
