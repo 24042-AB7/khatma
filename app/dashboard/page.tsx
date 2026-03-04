@@ -19,9 +19,9 @@ import { toast } from 'sonner'
 type TabId = 'mine' | 'completed' | 'public'
 
 const TABS: { id: TabId; label: string; icon: React.ElementType }[] = [
-  { id: 'mine', label: 'ختماتي', icon: BookOpen },
-  { id: 'completed', label: 'منجزة', icon: CheckCircle2 },
-  { id: 'public', label: 'عامة', icon: Globe },
+  { id: 'mine', label: 'الختمات الجارية', icon: BookOpen },
+  { id: 'completed', label: 'الختمات المنجزة', icon: CheckCircle2 },
+  { id: 'public', label: 'الختمات العامة', icon: Globe },
 ]
 
 export default function DashboardPage() {

@@ -27,7 +27,17 @@ function setItem<T>(key: string, value: T): void {
 // ============================================
 
 function generateId(): string {
-  return crypto.randomUUID()
+  // Fallback for browsers that don't support crypto.randomUUID
+  if (typeof crypto !== 'undefined' && crypto.randomUUID) {
+    return crypto.randomUUID()
+  }
+  
+  // Polyfill UUID v4 implementation
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+    const r = (Math.random() * 16) | 0
+    const v = c === 'x' ? r : (r & 0x3) | 0x8
+    return v.toString(16)
+  })
 }
 
 function generateCode(): string {
@@ -454,13 +464,15 @@ export async function unselectSection(
 export async function getUserKhatmahs(userId: string): Promise<Khatmah[]> {
   try {
     const allKhatmahs = await getAllKhatmahsRaw()
-    return allKhatmahs.filter(
-      (k) =>
-        k.creatorId === userId ||
-        k.sections.some(
-          (s) => s.assignedToId === userId && (s.status === 'selected' || s.status === 'completed')
-        )
-    )
+    return allKhatmahs
+      .filter(
+        (k) =>
+          k.creatorId === userId ||
+          k.sections.some(
+            (s) => s.assignedToId === userId && (s.status === 'selected' || s.status === 'completed')
+          )
+      )
+      .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
   } catch (error) {
     console.error('Error getting user khatmahs:', error)
     return []
@@ -490,7 +502,9 @@ export async function getCompletedKhatmahs(userId: string): Promise<Khatmah[]> {
 export async function getPublicKhatmahs(): Promise<Khatmah[]> {
   try {
     const allKhatmahs = await getAllKhatmahsRaw()
-    return allKhatmahs.filter((k) => k.isPublic && !k.completedAt)
+    return allKhatmahs
+      .filter((k) => k.isPublic && !k.completedAt)
+      .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
   } catch (error) {
     console.error('Error getting public khatmahs:', error)
     return []

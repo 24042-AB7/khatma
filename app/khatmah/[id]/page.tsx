@@ -62,8 +62,36 @@ export default function KhatmahDetailPage({
 
   function handleCopyCode() {
     if (!khatmah) return
-    navigator.clipboard.writeText(khatmah.code)
-    toast.success('تم نسخ رمز الختمة')
+    
+    // Try modern Clipboard API first
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(khatmah.code)
+        .then(() => {
+          toast.success('تم نسخ رمز الختمة')
+        })
+        .catch(() => {
+          fallbackCopy(khatmah.code)
+        })
+    } else {
+      // Fallback for older mobile browsers
+      fallbackCopy(khatmah.code)
+    }
+  }
+  
+  function fallbackCopy(text: string) {
+    const textarea = document.createElement('textarea')
+    textarea.value = text
+    textarea.style.position = 'fixed'
+    textarea.style.visibility = 'hidden'
+    document.body.appendChild(textarea)
+    textarea.select()
+    try {
+      document.execCommand('copy')
+      toast.success('تم نسخ رمز الختمة')
+    } catch {
+      toast.error('فشل نسخ الرمز')
+    }
+    document.body.removeChild(textarea)
   }
 
   async function handleSelect(sectionId: number) {

@@ -158,7 +158,7 @@ export default function CreatePage() {
               type="text"
               value={khatmahName}
               onChange={(e) => setKhatmahName(e.target.value)}
-              placeholder="مثال: ختمة شهر رمضان، ختمة لروح فلان..."
+              placeholder="مثال: ختمة العشر الأواخر..."
               className="w-full rounded-lg border border-input bg-background px-4 py-3 text-base text-foreground placeholder:text-muted-foreground focus:border-ring focus:outline-none focus:ring-2 focus:ring-ring/20 sm:py-2.5 sm:text-sm"
             />
           </div>
@@ -307,13 +307,13 @@ export default function CreatePage() {
                       type="text"
                       value={section.title}
                       onChange={(e) => updateCustomSection(index, 'title', e.target.value)}
-                      placeholder="عنوان القسم (مثال: الجزء الأول)"
+                      placeholder="يمكنك هنا إدخال اسم الشخص "
                       className="mb-2 w-full rounded-md border border-input bg-background px-3 py-2 text-base text-foreground placeholder:text-muted-foreground focus:border-ring focus:outline-none focus:ring-2 focus:ring-ring/20 sm:text-sm"
                     />
                     <textarea
                       value={section.description}
                       onChange={(e) => updateCustomSection(index, 'description', e.target.value)}
-                      placeholder="وصف القسم (مثال: من سورة البقرة آية 1 إلى آية 141)"
+                      placeholder="من أين يبدأ وأين ينتهي"
                       rows={2}
                       className="w-full resize-none rounded-md border border-input bg-background px-3 py-2 text-base text-foreground placeholder:text-muted-foreground focus:border-ring focus:outline-none focus:ring-2 focus:ring-ring/20 sm:text-sm"
                     />

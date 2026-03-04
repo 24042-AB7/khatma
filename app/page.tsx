@@ -99,7 +99,7 @@ export default function AuthPage() {
           onClick={() => router.push('/forgot-code')}
           className="text-xs sm:text-sm text-muted-foreground hover:text-primary transition-colors"
         >
-          نسيت الكود؟
+          نسيت كلمة السر 
         </button>
         <ThemeToggle />
       </div>
@@ -174,7 +174,7 @@ export default function AuthPage() {
                   autoComplete="email"
                 />
                 <p className="mt-1 text-xs text-muted-foreground">
-                  سيُستخدم لاسترجاع الكود إذا نسيته
+                  يُستخدم لاسترجاع الكود إذا نسيته
                 </p>
               </div>
             )}
